@@ -15,7 +15,7 @@ result is recorded, or it cannot prove what it paid for. This rail closes both:
 - Every payment is issued under an operation key created and stored BEFORE the
   first attempt. Retries and resumes look the key up first.
 - The lookup has three states. Record + result: return the stored result,
-  never pay again. No record: proceed, knowingly. Record, no result: UNKNOWN —
+  never pay again. No record: proceed, knowingly. Record, no result: UNKNOWN:
   reconcile against the chain by the key before any re-send; both naive
   defaults (pay again, or assume it never ran) are wrong.
 - When a payment settles, the rail writes an AER-1 receipt committing to the
@@ -25,11 +25,11 @@ result is recorded, or it cannot prove what it paid for. This rail closes both:
 
 ## Layout
 
-- `src/rail.py` — the payment rail: operation-key store, three-state lookup,
+- `src/rail.py`: the payment rail: operation-key store, three-state lookup,
   tUSD8 transfer on Aevum, receipt issuance.
-- `src/receipt.py` — AER-1 receipt construction + local verification
+- `src/receipt.py`: AER-1 receipt construction + local verification
   (aer1-verify compatible).
-- `docs/` — architecture, reproduction steps, testnet addresses.
+- `docs/`: architecture, reproduction steps, testnet addresses.
 
 ## Status
 
